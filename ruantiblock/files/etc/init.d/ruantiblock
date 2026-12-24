@@ -16,7 +16,9 @@ get_dnsmasq_confdir() {
 	else
 		while [ $_i -lt $UBUS_ATTEMPTS ]
 		do
-			_first_instance_dir=$(ubus call service list | jsonfilter -e "VAR=$.dnsmasq.instances.*.mount" | awk -v CUR_DIR="$_current_dir" '
+			_first_instance_dir=$(ubus call service list |\
+				jsonfilter -e "VAR=$.dnsmasq.instances.*.mount" -e "VAR=$.dnsmasq.instances.*.jail.mount" |\
+				awk -v CUR_DIR="$_current_dir" '
 				BEGIN {
 					RS = " ";
 				}
