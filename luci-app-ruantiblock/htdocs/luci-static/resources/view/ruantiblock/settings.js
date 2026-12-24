@@ -279,6 +279,7 @@ return view.extend({
 		o.value('2', 'VPN');
 		o.value('3', _('Transparent proxy'));
 		o.default = tools.defaultConfig.proxy_mode;
+		o.rmempty = false;
 
 		// BLLIST_PRESET
 		let bllist_preset = ss.taboption('b_settings_tab', form.ListValue,
@@ -547,6 +548,7 @@ return view.extend({
 		o.value('1', 'Tor');
 		o.value('2', 'VPN');
 		o.value('3', _('Transparent proxy'));
+		o.rmempty = false;
 		o.default   = tools.defaultConfig.proxy_mode;
 		o.modalonly = true;
 
